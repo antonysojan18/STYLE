@@ -4,8 +4,8 @@ import { PwaRegister } from "@/components/pwa-register";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "STYLE — A wardrobe, well considered",
-  description: "Personal menswear wardrobe, AI stylist, and travel capsule planner.",
+  title: "STYLE",
+  description: "Personal digital wardrobe and AI stylist",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -13,12 +13,8 @@ export const metadata: Metadata = {
     title: "STYLE",
   },
   icons: {
-    icon: [
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
-      { url: "/icons/icon.svg", type: "image/svg+xml" },
-    ],
-    apple: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
+    icon: "/icons/icon-192.png",
+    apple: "/icons/apple-touch-icon.png",
   },
 };
 

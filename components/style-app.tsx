@@ -591,14 +591,6 @@ export function StyleApp() {
           </div>
         </motion.header>
 
-        {usingFallbackDb && (
-          <div className="fallback-banner glass-panel" role="status">
-            <span>
-              <strong>Preview Mode:</strong> Supabase env vars are not configured locally — running with curated menswear fallback data.
-            </span>
-          </div>
-        )}
-
         <AnimatePresence mode="wait" initial={false}>
           <motion.main
             key={screen}

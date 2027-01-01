@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -221,33 +221,48 @@ function WardrobeApp() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="app-shell">
       <div className="ambient-orb ambient-orb--blue" />
       <div className="ambient-orb ambient-orb--orange" />
 
-      <header className="topbar">
-        <button type="button" className="brand-wordmark" onClick={() => setScreen("Today")} aria-label="STYLE home">STYLE<span className="brand-period">.</span></button>
-        <div className="topbar-center"><span className="topbar-divider" /><span>YOUR PERSONAL WARDROBE</span><span className="topbar-divider" /></div>
+      <motion.header
+        className="topbar"
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+      >
+        <motion.button type="button" className="brand-wordmark" onClick={() => setScreen("Today")} aria-label="STYLE home" whileHover={{ x: 2 }} whileTap={{ scale: 0.98 }}>
+          <span className="brand-wordmark__name">STYLE<span className="brand-period">.</span></span>
+          <span className="brand-wordmark__caption">THE PERSONAL EDIT</span>
+        </motion.button>
+        <div className="topbar-center">
+          <span className="topbar-center__index" aria-hidden="true">01</span>
+          <span className="topbar-center__copy">
+            <motion.span key={screen} className="topbar-center__title" initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 380, damping: 32 }}>{screen}</motion.span>
+            <span className="topbar-center__subtitle">WARDROBE / PRIVATE EDITION</span>
+          </span>
+        </div>
         <div className="topbar-actions">
-          <button type="button" className="weather-pill" onClick={() => setLocationIndex((index) => (index + 1) % locations.length)} aria-label="Switch location">
+          <motion.button type="button" className="weather-pill" onClick={() => setLocationIndex((index) => (index + 1) % locations.length)} aria-label="Switch location" whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
             <span className="weather-pill__icon">{currentLocation?.icon === "sun" ? <Sun size={15} /> : <Cloud size={15} />}</span>
             <span className="weather-pill__location">{currentLocation?.place}</span>
             <span className="weather-pill__temp">{currentLocation?.temp}</span>
             <span className="weather-pill__detail">{currentLocation?.detail}</span>
             <ChevronDown size={13} className="weather-pill__chevron" />
-          </button>
-          <div className="profile-chip" aria-label="Personal wardrobe for Tony"><span>T</span></div>
+          </motion.button>
+          <div className="profile-chip" role="img" aria-label="Personal wardrobe for Tony"><span>T</span></div>
         </div>
-      </header>
+      </motion.header>
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.main
           key={screen}
           className="screen-content"
           data-hydrated={isHydrated ? "true" : undefined}
-          initial={{ opacity: 0, y: 9 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -5 }}
+          initial={{ opacity: 0, y: 11, scale: 0.994 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -5, scale: 0.997 }}
           transition={{ type: "spring", stiffness: 380, damping: 32 }}
         >
           {screen === "Today" && currentOutfit && (
@@ -263,7 +278,7 @@ function WardrobeApp() {
                   <div className="pick-content">
                     <div className="pick-visual-wrap">
                       <div className="pick-visual-glow" />
-                      <div className="pick-piece-grid">{currentOutfitItems.map((item, index) => <div className="pick-piece" key={item.id}><GarmentArt kind={item.kind} color={item.artColor} tone={index} size="small" /><span>{item.name}</span></div>)}</div>
+                      <div className="pick-piece-grid">{currentOutfitItems.map((item, index) => <motion.div className="pick-piece" key={item.id} initial={{ opacity: 0, y: 9, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 380, damping: 32, delay: index * 0.045 }}><GarmentArt kind={item.kind} color={item.artColor} tone={index} size="small" /><span>{item.name}</span></motion.div>)}</div>
                       <div className="pick-visual-caption"><span>4 PIECE EDIT</span><span><span className="tiny-status-dot" />READY TO WEAR</span></div>
                     </div>
                     <div className="pick-details">
@@ -352,7 +367,7 @@ function WardrobeApp() {
         </motion.main>
       </AnimatePresence>
 
-      <nav className="floating-dock" aria-label="Main navigation">{dockItems.map(({ label, icon: Icon }) => <button type="button" key={label} className={`dock-item ${screen === label ? "is-active" : ""}`} onClick={() => setScreen(label)} aria-current={screen === label ? "page" : undefined}>{screen === label && <motion.span layoutId="active-dock" className="dock-active-pill" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}<Icon size={17} /><span>{label}</span></button>)}<button type="button" className="dock-item dock-add" onClick={() => setIsAddOpen(true)}><span className="dock-add__icon"><Plus size={16} /></span><span>Add</span></button></nav>
+      <nav className="floating-dock" aria-label="Main navigation">{dockItems.map(({ label, icon: Icon }) => <motion.button type="button" key={label} className={`dock-item ${screen === label ? "is-active" : ""}`} onClick={() => setScreen(label)} aria-current={screen === label ? "page" : undefined} whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }}>{screen === label && <motion.span layoutId="active-dock" className="dock-active-pill" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}<Icon size={17} /><span>{label}</span></motion.button>)}<motion.button type="button" className="dock-item dock-add" onClick={() => setIsAddOpen(true)} whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }}><span className="dock-add__icon"><Plus size={16} /></span><span>Add</span></motion.button></nav>
 
       <Dialog open={Boolean(selectedItem)} onOpenChange={(open) => { if (!open) setSelectedItemId(null); }}>
         <DialogContent className="style-dialog glass-panel">
@@ -376,5 +391,6 @@ function WardrobeApp() {
         </DialogContent>
       </Dialog>
     </div>
+    </MotionConfig>
   );
 }

@@ -1,24 +1,29 @@
-# STYLE 
+# STYLE — Personal Menswear Wardrobe PWA
 
-Implement exactly the screenshot and nothing else
+A production-ready Next.js (App Router) + TypeScript Progressive Web App for managing a personal menswear wardrobe, backed by **Supabase**, **Gemini API**, and **Open-Meteo** weather.
 
-This project was built with [Lovable](https://lovable.dev).
+## Stack
 
-## Build with Lovable
+- **Framework:** Next.js 15 (App Router), TypeScript, Tailwind CSS v4, Framer Motion
+- **Database & Storage:** Supabase (`wardrobe_items`, `outfits`, `wear_logs`, and `wardrobe` storage bucket)
+- **AI:** `@google/genai` (`gemini-2.5-flash`) for garment photo auto-tagging and 3-outfit styling
+- **Weather:** Open-Meteo (no API key required)
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2d599e95-c639-476a-b60a-6ef6a2fdd18b).
+## Setup
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+1. Copy `.env.example` to `.env.local` and fill in your credentials:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=
+   GEMINI_API_KEY=
+   ```
+2. Run `supabase/schema.sql` in your Supabase SQL Editor to create the tables, indexes, and `wardrobe` storage bucket.
+3. Install dependencies and run locally:
+   ```bash
+   npm install
+   npm run dev
+   ```
+4. Build for production:
+   ```bash
+   npm run build
+   ```

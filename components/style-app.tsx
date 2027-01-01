@@ -123,9 +123,9 @@ function getGreetingForTimezone(timezone?: string): string {
       // Fallback to local hour
     }
   }
-  if (hour < 12) return "Good morning";
-  if (hour < 17) return "Good afternoon";
-  return "Good evening";
+  if (hour < 12) return "Good Morning";
+  if (hour < 17) return "Good Afternoon";
+  return "Good Evening";
 }
 
 export function StyleApp() {
